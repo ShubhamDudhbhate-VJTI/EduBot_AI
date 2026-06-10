@@ -64,9 +64,68 @@
                 border: none;
             }
         }
+
+        /* Floating Documentation Button */
+        .docs-btn {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            color: #f8fafc;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .docs-btn:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(15, 23, 42, 0.85);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5),
+                        0 0 20px rgba(56, 189, 248, 0.25);
+            transform: translateY(-2px);
+            color: #38bdf8;
+        }
+
+        .docs-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .docs-btn:hover .docs-icon {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .docs-btn {
+                top: 16px;
+                right: 16px;
+                padding: 10px 16px;
+                font-size: 13px;
+                border-radius: 10px;
+            }
+        }
     </style>
 </head>
 <body>
+
+    <!-- Floating Documentation Button -->
+    <a href="documentation.html" class="docs-btn">
+        <svg class="docs-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span>Documentation</span>
+    </a>
 
     <div class="chat-window">
         <!-- Direct Embedded IFrame to your Botpress Agent -->
